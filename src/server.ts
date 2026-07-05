@@ -1,8 +1,9 @@
 import express, { Request, Response } from "express";
 import colors from 'colors';
 import config from "./config";
+import { StatusCodes } from 'http-status-codes'; 
 
-const app = express();
+const app = express(); 
 
 app.get("/", (req: Request, res: Response) => {
   const date = new Date(Date.now());
@@ -11,7 +12,22 @@ app.get("/", (req: Request, res: Response) => {
     <p style="text-align:center; color:#173616; font-family:Verdana;">${date}</p>
     `,
   );
+});
+
+app.get("/test", (req, res) => {
+  res.send("Test route hit successfully");
 }); 
+
+app.use((req,res)=>{
+  res.status(StatusCodes.NOT_FOUND).json({
+    success: false,
+    message: "Not Found",
+    errorMessages: [{
+      path:req.originalUrl, 
+      message:"API DOSN'T EXIST"
+    }]
+  })
+})
 
 const port = typeof config.port === "number" ? config.port : Number(config.port);
 
